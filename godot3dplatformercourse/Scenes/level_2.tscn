@@ -1,0 +1,190 @@
+[gd_scene load_steps=19 format=3 uid="uid://dxbhrnxvdgpk8"]
+
+[ext_resource type="ArrayMesh" uid="uid://02bi0hivniha" path="res://Models/Platformer/block-grass-low-large.obj" id="1_uhnj4"]
+[ext_resource type="ArrayMesh" uid="uid://c0mr2pf01u2fx" path="res://Models/Platformer/block-grass-narrow.obj" id="2_42uki"]
+[ext_resource type="ArrayMesh" uid="uid://c3jp0vyki4f5c" path="res://Models/Platformer/block-grass-large.obj" id="3_t7v2y"]
+[ext_resource type="ArrayMesh" uid="uid://cqyb4mlbinx3q" path="res://Models/Platformer/block-grass-overhang-low.obj" id="4_ait6c"]
+[ext_resource type="ArrayMesh" uid="uid://bxt8rirpt346g" path="res://Models/Platformer/block-grass-large-tall.obj" id="5_vcilj"]
+[ext_resource type="PackedScene" uid="uid://cenmf7uw2l0i5" path="res://Scenes/player.tscn" id="6_bl0du"]
+[ext_resource type="PackedScene" uid="uid://b5v2rdlls248d" path="res://Scenes/coin.tscn" id="7_q0ycs"]
+[ext_resource type="PackedScene" uid="uid://bhne577r8jv2k" path="res://Scenes/enemy.tscn" id="8_hj5x7"]
+[ext_resource type="PackedScene" uid="uid://dkvg4qk7mpajv" path="res://Scenes/end_flag.tscn" id="9_yvrk7"]
+[ext_resource type="PackedScene" uid="uid://dsf4px7qu1hl8" path="res://Scenes/menu.tscn" id="10_42uki"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fhuy1"]
+
+[sub_resource type="Sky" id="Sky_oovug"]
+sky_material = SubResource("ProceduralSkyMaterial_fhuy1")
+
+[sub_resource type="Environment" id="Environment_i6dbo"]
+background_mode = 2
+sky = SubResource("Sky_oovug")
+ambient_light_source = 2
+ambient_light_color = Color(0.72512645, 0.5651768, 0.30618492, 1)
+ssao_enabled = true
+fog_enabled = true
+fog_light_color = Color(0.668578, 0.51555204, 0.3840479, 1)
+fog_light_energy = 1.2
+fog_density = 0.06
+fog_height = 2.0
+fog_height_density = 0.4
+adjustment_enabled = true
+adjustment_contrast = 1.2
+adjustment_saturation = 1.2
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_e2piv"]
+points = PackedVector3Array(-0.960469, 0, -0.712585, 1.02225, 0.375568, 0.798547, 0.925047, 0.343508, -0.956875, -0.976889, 0.5, 0.756357, 0.805516, 0, 0.929408, -0.756168, 0.5, -0.976887, -0.867297, -2.77556e-17, 0.898544, 0.867436, -2.77556e-17, -0.898544, 0.75631, 0.5, 0.976887, 0.976834, 0.5, -0.756357, -0.798522, 0.375563, 1.02226, -0.7124, 0, -0.960466, -1.02208, 0.407556, -0.766558, 0.960414, 2.77556e-17, -0.712585, 0.733024, 0.439086, -1.02003, -1.02226, 0.375563, 0.798516, 0.960414, 0, 0.712585, 0.798479, 0.375565, 1.02228, -0.7124, 0, 0.960466, -0.798521, 0.375563, -1.02226, -0.960469, 2.77556e-17, 0.712585, 0.712539, 0, -0.960466, 1.02225, 0.375568, -0.798547, 0.976834, 0.5, 0.756357, -0.756168, 0.5, 0.976887, -0.976889, 0.5, -0.756357, 0.75631, 0.5, -0.976887, -0.95686, 0.343507, -0.925082, 0.712539, 0, 0.960466, 0.956845, 0.343511, 0.925121, 0.798479, 0.375565, -1.02228, -0.867297, -2.77556e-17, -0.898544)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ijtdf"]
+points = PackedVector3Array(0.349254, 0.988837, 0.0893949, -0.336617, 0.0137185, -0.108588, -0.109089, 0.897044, 0.379585, 0.269818, 0.016495, 0.269758, 0.255995, 0.0141088, -0.275522, -0.0786356, 0.9889, -0.35365, -0.262143, 0.0107777, 0.272973, 0.30221, 0.880423, -0.306567, -0.275414, 0.985538, 0.270901, -0.108589, 0.0136823, -0.336617, 0.301179, 0.894338, 0.301115, -0.305646, 0.879245, -0.305625, 0.343375, 0.0193403, -0.0922848, 0.0883416, 0.0169686, 0.345009, -0.382411, 0.880109, 0.119401, 0.119444, 0.880121, -0.382391, 0.376815, 0.878892, 0.134146, -0.353658, 0.988873, -0.0785676, 0.0894384, 0.988884, 0.349216, 0.379608, 0.896989, -0.109081, -0.259141, 0.0164274, -0.274218, -0.306591, 0.880426, 0.302148, 0.134268, 0.878909, 0.376758, 0.270992, 0.985593, -0.275354, -0.123516, 0.878931, -0.381202, -0.332744, 0.0193507, 0.117934, 0.345029, 0.0170394, 0.0882938, -0.0923596, 0.0192853, 0.343344, 0.117975, 0.0193396, -0.332727, -0.381231, 0.878929, -0.123446, 0.272995, 0.0108472, -0.262092, -0.274566, 0.984031, -0.274476)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_c5xoi"]
+points = PackedVector3Array(-0.991452, 5.55112e-17, -0.735572, 1.01818, 0.861624, 0.795397, 0.928116, 0.895826, -0.960087, -0.988167, 0.989881, 0.765088, 0.895383, 5.55112e-17, 0.92753, 0.927442, 5.55112e-17, -0.89547, -0.922885, 0.989145, -0.923078, -0.895277, 5.55112e-17, 0.92753, 0.765026, 0.989893, 0.988187, -0.735386, 0, -0.991449, -0.769096, 0.896396, 1.02571, 0.988134, 0.989912, -0.765135, 0.735707, 0.927593, -1.02381, 0.991358, -5.55112e-17, -0.735572, 0.735492, 0, 0.991449, -1.02566, 0.896373, -0.76924, -0.991452, -1.11022e-16, 0.735572, -0.769093, 0.896394, -1.02571, 0.735492, 0, -0.991449, 0.991358, 5.55112e-17, 0.735572, -0.735386, 0, 0.991449, 1.02562, 0.896398, -0.769288, -1.02566, 0.896373, 0.76924, 0.769177, 0.896383, 1.02568, 0.988134, 0.989912, 0.765135, -0.922885, 0.989145, 0.923078, -0.895277, 5.55112e-17, -0.92753, 0.765028, 0.989895, -0.988191, 0.960027, 0.895838, 0.928233, -0.960061, 0.895814, 0.928175, -0.960061, 0.895814, -0.928175, -0.764942, 0.989907, -0.988216)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_sfey3"]
+points = PackedVector3Array(0.263662, 0.397407, 0.52753, -0.25403, 0.29668, -0.50806, 0.429472, 0.00123072, -0.396452, -0.429501, 0.00127392, 0.396383, -0.493303, 0.495768, 0.246652, 0.430266, 0.497383, -0.397185, 0.429472, 0.00123072, 0.396452, -0.497538, 0.000269713, -0.232143, -0.430306, 0.497346, -0.397126, 0.493303, 0.495768, 0.246652, -0.246652, 0.495768, 0.493304, -0.23223, 0.000287752, 0.497502, 0.232143, 0.000269713, -0.497538, 0.263662, 0.397407, -0.527531, 0.527498, 0.397398, -0.263749, 0.497538, 0.000269713, 0.232143, -0.396383, 0.00127392, -0.429501, -0.527498, 0.397398, -0.263749, -0.481221, 0.133002, 0.398158, 0.397126, 0.497346, 0.430306, 0.232143, 0.000269713, 0.497538, -0.246652, 0.495768, -0.493303, 0.527498, 0.397398, 0.263749, -0.314455, 0.381505, 0.513167, -0.527498, 0.397398, 0.263749, 0.481194, 0.132984, -0.398223, -0.398158, 0.133002, -0.481221, 0.398158, 0.133002, 0.481221, -0.445317, 0.414027, 0.445317, -0.23223, 0.000287752, -0.497502, -0.497538, 0.000269713, 0.232143, 0.497538, 0.000269713, -0.232143)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_4k5rq"]
+points = PackedVector3Array(0.82963, 0.0192098, 0.957173, -0.797097, 1.8687, -1.02044, -0.958157, 1.90216, 0.926339, 0.991869, 2, 0.735884, -0.738243, 0.0133192, -0.99505, 0.929211, 0.0151226, -0.897093, -0.99505, 0.0133192, 0.738243, 0.89585, 2, -0.927923, -0.991869, 2, -0.735884, 0.767589, 1.90326, 1.02345, -0.738243, 0.0133192, 0.99505, -0.99505, 0.0133192, -0.738243, 0.99505, 0.0133192, 0.738243, 1.02345, 1.90326, -0.767589, 0.767592, 1.90326, -1.02346, -0.735884, 2, 0.991869, -1.02345, 1.90326, 0.767589, 0.738243, 0.0133192, -0.99505, 0.99505, 0.0133192, -0.738243, 1.02044, 1.8687, 0.797094, -1.02044, 1.8687, -0.797094, -0.767429, 1.90331, 1.02351, 0.738243, 0.0133192, 0.99505, -0.929154, 0.0149693, -0.897232, -0.735884, 2, -0.991869, 0.958157, 1.90216, 0.926339, -0.897093, 0.0151226, 0.929211, 0.735884, 2, 0.991869, -0.991869, 2, 0.735884, 0.926343, 1.90216, -0.958161, -0.926184, 1.9022, -0.958204, 0.929211, 0.0151226, 0.897093)
+
+[node name="Main" type="Node3D"]
+
+[node name="Environment" type="Node" parent="."]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_i6dbo")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+transform = Transform3D(0.857086, 0.00221197, 0.515168, -0.507832, 0.17184, 0.844143, -0.0866593, -0.985122, 0.148405, 0, 3.1517, 0)
+shadow_enabled = true
+shadow_blur = 3.573
+
+[node name="Platforms" type="Node" parent="."]
+
+[node name="PlatformLowLarge" type="StaticBody3D" parent="Platforms"]
+
+[node name="Block-grass-low-large" type="MeshInstance3D" parent="Platforms/PlatformLowLarge"]
+mesh = ExtResource("1_uhnj4")
+skeleton = NodePath("../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/PlatformLowLarge"]
+shape = SubResource("ConvexPolygonShape3D_e2piv")
+
+[node name="BlockGrassNarrow" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07701111, 2.38419e-07, -2.0179818)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/BlockGrassNarrow"]
+shape = SubResource("ConvexPolygonShape3D_ijtdf")
+
+[node name="Block-grass-narrow" type="MeshInstance3D" parent="Platforms/BlockGrassNarrow"]
+mesh = ExtResource("2_42uki")
+skeleton = NodePath("../../..")
+
+[node name="BlockGrassNarrow2" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.063, 2.38419e-07, -2.8433042)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/BlockGrassNarrow2"]
+shape = SubResource("ConvexPolygonShape3D_ijtdf")
+
+[node name="Block-grass-narrow" type="MeshInstance3D" parent="Platforms/BlockGrassNarrow2"]
+mesh = ExtResource("2_42uki")
+skeleton = NodePath("../../..")
+
+[node name="BlockGrassLarge" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1142225, 0, -4.2108545)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/BlockGrassLarge"]
+shape = SubResource("ConvexPolygonShape3D_c5xoi")
+
+[node name="Block-grass-large" type="MeshInstance3D" parent="Platforms/BlockGrassLarge"]
+mesh = ExtResource("3_t7v2y")
+skeleton = NodePath("../../..")
+
+[node name="BlockGrassLarge2" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.441428, 0, -4.2108545)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/BlockGrassLarge2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0028953552, -0.025018692, 0.011276245)
+shape = SubResource("ConvexPolygonShape3D_c5xoi")
+
+[node name="Block-grass-large" type="MeshInstance3D" parent="Platforms/BlockGrassLarge2"]
+mesh = ExtResource("3_t7v2y")
+skeleton = NodePath("../../..")
+
+[node name="GrassSmall" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1976724, 1.0838566, -6.1142387)
+
+[node name="Block-grass-overhang-low" type="MeshInstance3D" parent="Platforms/GrassSmall"]
+mesh = ExtResource("4_ait6c")
+skeleton = NodePath("../../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/GrassSmall"]
+shape = SubResource("ConvexPolygonShape3D_sfey3")
+
+[node name="TallGrass" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052673817, 0, -6.9809036)
+
+[node name="Block-grass-large-tall" type="MeshInstance3D" parent="Platforms/TallGrass"]
+mesh = ExtResource("5_vcilj")
+skeleton = NodePath("")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Platforms/TallGrass"]
+shape = SubResource("ConvexPolygonShape3D_4k5rq")
+
+[node name="BlockGrassNarrow3" type="StaticBody3D" parent="Platforms"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.596726, 4.76838e-07, -1.9537292)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platforms/BlockGrassNarrow3"]
+shape = SubResource("ConvexPolygonShape3D_ijtdf")
+
+[node name="Block-grass-narrow" type="MeshInstance3D" parent="Platforms/BlockGrassNarrow3"]
+mesh = ExtResource("2_42uki")
+skeleton = NodePath("../..")
+
+[node name="Player" parent="." instance=ExtResource("6_bl0du")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 0, 0.5259922, 0)
+
+[node name="Coins" type="Node" parent="."]
+
+[node name="Coin" parent="Coins" instance=ExtResource("7_q0ycs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5708628, 1.0445511, -1.9590757)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("7_q0ycs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2284985, 1.6682556, -6.0710335)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("7_q0ycs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.059023, 1.1608644, -2.8398485)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("7_q0ycs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04901445, 1.0291474, -1.997844)
+
+[node name="Coin5" parent="Coins" instance=ExtResource("7_q0ycs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8262405, 1.0958788, -3.8893936)
+
+[node name="Coin6" parent="Coins" instance=ExtResource("7_q0ycs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.48143, 1.0958788, -3.9239469)
+
+[node name="Coin7" parent="Coins" instance=ExtResource("7_q0ycs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.48143, 1.0958788, -4.590993)
+
+[node name="Coin8" parent="Coins" instance=ExtResource("7_q0ycs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8556752, 1.0958788, -4.5736456)
+
+[node name="Enemies" type="Node" parent="."]
+
+[node name="Enemy" parent="Enemies" instance=ExtResource("8_hj5x7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.616395, 1.8155214, -2.710218)
+move_direction = Vector3(8, 0, 0)
+
+[node name="Enemy3" parent="Enemies" instance=ExtResource("8_hj5x7")]
+transform = Transform3D(0.77450305, 0, -0.6325702, 0, 1, 0, 0.6325702, 0, 0.77450305, -4.280494, 0.53882957, -5.236421)
+
+[node name="Enemy4" parent="Enemies" instance=ExtResource("8_hj5x7")]
+transform = Transform3D(-0.019947827, 0, -0.9998011, 0, 1, 0, 0.9998011, 0, -0.019947827, -1.9033885, 0.7650764, -6.6720347)
+
+[node name="Enemy2" parent="Enemies" instance=ExtResource("8_hj5x7")]
+transform = Transform3D(0.37204832, 0, 0.9282133, 0, 1, 0, -0.9282133, 0, 0.37204832, -1.275423, 0.02431953, -2.3771164)
+
+[node name="EndFlag" parent="." instance=ExtResource("9_yvrk7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13547122, 1.9946282, -7.086317)
+scene_to_load = ExtResource("10_42uki")
